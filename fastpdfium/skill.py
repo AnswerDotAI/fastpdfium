@@ -22,4 +22,5 @@ from fastpdfium.core import *
 from pypdfium2.internal.utils import _buffer_reader, _buffer_writer
 from pyskills import allow as _allow
 
-_allow({_buffer_reader: ['__call__'], _buffer_writer: ['__call__']})
+_allow({_buffer_reader: ['__call__'], _buffer_writer: ['__call__'],
+    pdfium.PdfDocument: ['get_metadata_value', 'get_toc'], pdfium.PdfBookmark: ['get_title']})

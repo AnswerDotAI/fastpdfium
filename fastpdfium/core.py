@@ -13,7 +13,7 @@ from fastcore.meta import delegates
 from PIL import Image, ImageDraw
 from pypdfium2 import raw
 
-import ctypes, io, pypdfium2 as pdfium
+import ctypes, io, struct, pypdfium2 as pdfium
 
 # %% ../nbs/00_core.ipynb #0eb03fa3
 _all_ = ['pdfium']
@@ -49,9 +49,11 @@ def insert_text(
     "Insert `text` on the page at `x`,`y`"
     f = raw.FPDFText_LoadStandardFont(self.pdf.raw, font.encode())
     for j,line in enumerate(text.split('\n')):
+        if not line: continue
         t = raw.FPDFPageObj_CreateTextObj(self.pdf.raw, f, size)
-        buf = ctypes.create_string_buffer(line.encode('utf-16-le')+b'\x00\x00')
-        raw.FPDFText_SetText(t, ctypes.cast(buf, ctypes.POINTER(ctypes.c_ushort)))
+        b = line.encode('utf-16-le')+b'\x00\x00'
+        u16 = struct.unpack(f'<{len(b)//2}H', b)
+        raw.FPDFText_SetText(t, (ctypes.c_ushort*len(u16))(*u16))
         raw.FPDFPageObj_Transform(t, 1, 0, 0, 1, x, self.get_height()-y-1.2*size*j)
         self.insert_obj(pdfium.PdfObject(t))
     self.gen_content()
