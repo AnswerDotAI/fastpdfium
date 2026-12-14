@@ -19,3 +19,7 @@ Editing and authoring (positions in points from the page's top-left, like a rend
 Prefer `preview(q, crop=True)` crops over whole-page renders: cheaper and easier to read. For scanned/image-only PDFs `text()` returns little -- go straight to previews. PDFium has no redaction or HTML layout; for those, use a different tool.
 """
 from fastpdfium.core import *
+from pypdfium2.internal.utils import _buffer_reader, _buffer_writer
+from pyskills import allow as _allow
+
+_allow({_buffer_reader: ['__call__'], _buffer_writer: ['__call__']})

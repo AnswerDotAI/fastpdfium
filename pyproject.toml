@@ -28,6 +28,9 @@ fastpdfium = "fastpdfium._modidx:d"
 [project.entry-points.pyskills]
 fastpdfium = "fastpdfium.skill"
 
+[project.entry-points.fastaudit_import_allow]
+fastpdfium = "fastpdfium"
+
 [tool.setuptools.dynamic]
 version = {attr = "fastpdfium.__version__"}
 
