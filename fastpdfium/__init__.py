@@ -4,4 +4,4 @@ Modules:
 
 - `fastpdfium.skill`: Read, search, preview, and edit PDFs with fastpdfium (an ergonomic, Apache-licensed layer over pypdfium2/PDFium). Use this when a task needs PDF contents: text extraction first, rendered previews when layout, tables, stamps, signatures, or scan quality matter."""
 
-__version__ = "0.0.2"
+__version__ = "0.0.3"
